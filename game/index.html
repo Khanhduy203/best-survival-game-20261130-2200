@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Isle — a survival game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud">
+    <div id="bars">
+      <div class="bar" id="bar-health"><span class="bar-label">HEALTH</span><div class="bar-track"><div class="bar-fill" id="fill-health"></div></div><span class="bar-num" id="num-health">100</span></div>
+      <div class="bar" id="bar-hunger"><span class="bar-label">HUNGER</span><div class="bar-track"><div class="bar-fill" id="fill-hunger"></div></div><span class="bar-num" id="num-hunger">100</span></div>
+      <div class="bar" id="bar-thirst"><span class="bar-label">THIRST</span><div class="bar-track"><div class="bar-fill" id="fill-thirst"></div></div><span class="bar-num" id="num-thirst">100</span></div>
+    </div>
+    <div id="daybox">
+      <div id="day-label">DAY 1</div>
+      <div id="clock-label">☀ Morning</div>
+      <div id="objective">Build a signal fire to escape</div>
+    </div>
+    <div id="inventory"></div>
+  </div>
+
+  <div id="craft-panel" class="hidden">
+    <h2>CRAFTING — press C to close</h2>
+    <div id="recipes"></div>
+    <p class="hint">Keys 1–5 craft the recipe. Campfire heals you and cooks food. Walls block wolves. The signal fire wins the game.</p>
+  </div>
+
+  <div id="log"></div>
+
+  <div id="controls-hint">WASD / arrows — move &nbsp;·&nbsp; E or click — gather / chop / attack &nbsp;·&nbsp; C — craft &nbsp;·&nbsp; Q — eat berry &nbsp;·&nbsp; F — eat meat &nbsp;·&nbsp; P — pause &nbsp;·&nbsp; M — mute</div>
+
+  <div id="screen-title" class="screen">
+    <h1>EMBERFALL ISLE</h1>
+    <p class="tagline">Shipwrecked on a wild island. Gather, craft, survive the nights —<br>and light a signal fire before the island takes you.</p>
+    <div class="screen-stats">
+      <div>🌲 Chop wood · ⛏ Mine stone · 🫐 Pick berries</div>
+      <div>🔥 Campfire heals · 🧱 Walls block wolves · 📡 Signal fire = escape</div>
+      <div>🌙 Nights are dangerous — shadewolves hunt after dark</div>
+    </div>
+    <button id="btn-start">BEGIN — SURVIVE DAY 1</button>
+    <p class="keys">WASD move · E gather / attack · C craft · Q eat berry · F eat meat · P pause · M mute</p>
+  </div>
+
+  <div id="screen-pause" class="screen hidden">
+    <h1>PAUSED</h1>
+    <p>The island waits. Your hunger does not.</p>
+    <button id="btn-resume">RESUME</button>
+  </div>
+
+  <div id="screen-over" class="screen hidden">
+    <h1>THE ISLE CLAIMS YOU</h1>
+    <p id="over-text"></p>
+    <button id="btn-retry">TRY AGAIN</button>
+  </div>
+
+  <div id="screen-win" class="screen hidden">
+    <h1>RESCUED!</h1>
+    <p id="win-text"></p>
+    <button id="btn-again">PLAY AGAIN</button>
+  </div>
+</div>
+<script src="js/rng.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/creatures.js"></script>
+<script src="js/player.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/shots.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

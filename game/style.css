@@ -1,0 +1,50 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #0c1410; height: 100%; overflow: hidden; }
+body { font-family: "Trebuchet MS", Verdana, sans-serif; color: #f2ead8; }
+#wrap { position: relative; width: 1280px; height: 720px; margin: 0 auto; }
+#game { display: block; width: 1280px; height: 720px; background: #1d3a24; }
+
+#hud { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 12px; pointer-events: none; }
+#bars { display: flex; flex-direction: column; gap: 5px; width: 300px; }
+.bar { display: flex; align-items: center; gap: 6px; text-shadow: 0 1px 2px #000; }
+.bar-label { width: 58px; font-size: 12px; font-weight: bold; letter-spacing: 1px; }
+.bar-track { flex: 1; height: 14px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.35); border-radius: 7px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 6px; transition: width .25s; }
+#fill-health { background: linear-gradient(#ff7a6e, #d21f1f); width: 100%; }
+#fill-hunger { background: linear-gradient(#ffc46b, #e07b00); width: 100%; }
+#fill-thirst { background: linear-gradient(#6ec6ff, #1a6fd4); width: 100%; }
+.bar-num { width: 30px; font-size: 12px; font-weight: bold; text-align: right; }
+
+#daybox { text-align: center; background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.25); border-radius: 10px; padding: 6px 18px; }
+#day-label { font-size: 20px; font-weight: bold; letter-spacing: 2px; }
+#clock-label { font-size: 13px; color: #ffd97a; }
+#objective { font-size: 11px; color: #cfe8c0; margin-top: 2px; }
+
+#inventory { display: flex; gap: 6px; }
+.inv-chip { background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3); border-radius: 8px; padding: 5px 9px; font-size: 14px; font-weight: bold; text-shadow: 0 1px 2px #000; }
+.inv-chip small { font-size: 10px; color: #ffd97a; display: block; font-weight: normal; }
+
+#craft-panel { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); width: 560px; background: rgba(12,20,14,.94); border: 2px solid #8a6b3a; border-radius: 12px; padding: 14px 18px; z-index: 5; }
+#craft-panel h2 { font-size: 17px; letter-spacing: 2px; color: #ffd97a; margin-bottom: 8px; }
+.recipe { display: flex; justify-content: space-between; align-items: center; padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 14px; }
+.recipe .cost { color: #ffd97a; }
+.recipe .craftable { color: #8dff7a; font-weight: bold; }
+.recipe .locked { color: #888; }
+#craft-panel .hint { font-size: 12px; color: #cfe8c0; margin-top: 8px; }
+
+#log { position: absolute; left: 12px; bottom: 44px; font-size: 13px; line-height: 1.5; text-shadow: 0 1px 2px #000; pointer-events: none; }
+#log div { opacity: .95; }
+
+#controls-hint { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 12px; color: #e8e0c8; text-shadow: 0 1px 3px #000; pointer-events: none; }
+
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: rgba(6, 12, 8, .78); z-index: 10; }
+.screen h1 { font-size: 56px; letter-spacing: 6px; color: #ffb347; text-shadow: 0 3px 0 #7a2d00, 0 6px 18px #000; margin-bottom: 14px; }
+.screen .tagline { font-size: 17px; line-height: 1.6; color: #f2ead8; margin-bottom: 18px; }
+.screen-stats { font-size: 15px; line-height: 1.9; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 12px 26px; margin-bottom: 22px; }
+.screen button { font-family: inherit; font-size: 20px; font-weight: bold; letter-spacing: 2px; color: #1d1405; background: linear-gradient(#ffd97a, #f59e0b); border: 2px solid #fff2c9; border-radius: 10px; padding: 13px 34px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
+.screen button:hover { filter: brightness(1.12); }
+.screen .keys { margin-top: 16px; font-size: 13px; color: #cfe8c0; }
+.screen p { font-size: 16px; line-height: 1.6; max-width: 640px; }
+#screen-over h1 { color: #ff6b5e; }
+#screen-win h1 { color: #8dff7a; }
+.hidden { display: none !important; }
